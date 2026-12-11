@@ -9,6 +9,7 @@ RUN ./mvnw -q -B -DskipTests package
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
-ENV SPRING_PROFILES_ACTIVE=prod
+# Démo : base H2 en mémoire + 3 salles. Pour PostgreSQL : SPRING_PROFILES_ACTIVE=prod + DB_URL, DB_USER, DB_PASSWORD.
+ENV JAVA_TOOL_OPTIONS="-Xmx320m"
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
